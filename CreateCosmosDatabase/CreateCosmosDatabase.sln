@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28010.2019
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CreateCosmosDatabase", "CreateCosmosDatabase\CreateCosmosDatabase.csproj", "{88A2215B-F60D-411A-86F3-8EC859D2A97D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{88A2215B-F60D-411A-86F3-8EC859D2A97D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88A2215B-F60D-411A-86F3-8EC859D2A97D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{88A2215B-F60D-411A-86F3-8EC859D2A97D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88A2215B-F60D-411A-86F3-8EC859D2A97D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {ADF4DC61-6F5E-484A-AD27-5C59113EB1D3}
+	EndGlobalSection
+EndGlobal

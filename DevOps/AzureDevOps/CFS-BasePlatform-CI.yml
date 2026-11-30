@@ -1,0 +1,51 @@
+name: $(Rev:r)
+
+pool:
+  vmImage: windows-2022
+
+trigger:
+  batch: true
+  branches:
+    include:
+    - master
+    - providers
+    - fdps
+
+variables:
+ - name: productversion
+   value: 'v2'
+ - name: BuildConfiguration
+   value: 'release'
+ - name: DOTNET_SKIP_FIRST_TIME_EXPERIENCE
+   value: true
+ - name: DOTNET_CLI_TELEMETRY_OPTOUT 
+   value: true
+ - group: 'Dotnet Core SDK Version'
+ - group: 'Validate BasePlatform'
+
+steps:
+  - template: templates\validate-baseplatform.yml
+    parameters:
+      EnvironmentKey: $(EnvironmentKey)
+      productversion: $(productversion)
+      TenantId: $(TenantId)
+      VstsDeployObjectId: $(VstsDeployObjectId)
+
+  - task: CopyFiles@2
+    displayName: 'Copy Files to: $(build.artifactstagingdirectory)'
+    inputs:
+      Contents: |
+       **/*.json
+       **/*.ps1
+      TargetFolder: '$(build.artifactstagingdirectory)'
+      CleanTargetFolder: true
+
+  - template: templates\baseplatform-build.yml
+    parameters:
+      BuildConfiguration: $(BuildConfiguration)
+      DotnetCoreSdkVersion: $(DotnetCoreSdkVersion)
+
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Artifact: drop'
+    inputs:
+      PathtoPublish: '$(build.artifactstagingdirectory)'
